@@ -1,7 +1,0 @@
-构造失败。Value error, User message can only contain text blocks or data blocks.
-→ 错误在本地就被拦下，不用等到请求 API 收到 400。
-
-三个工厂函数如下。
-  UserMsg       role='user'       text='你好'
-  AssistantMsg  role='assistant'  text='你好呀'
-  SystemMsg     role='system'     text='你是个助手'
