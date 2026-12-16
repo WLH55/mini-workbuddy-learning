@@ -1,0 +1,5 @@
+# 学习仓库忽略项
+tutorial/
+.env
+__pycache__/
+*.pyc

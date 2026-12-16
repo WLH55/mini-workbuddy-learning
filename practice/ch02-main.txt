@@ -1,0 +1,37 @@
+==============================================================
+事件流开始
+==============================================================
+[00] REPLY_START            
+[01] HINT_BLOCK             
+[02] MODEL_CALL_START       
+[03] TEXT_BLOCK_START       
+[04] TEXT_BLOCK_DELTA       delta='异步'
+[05] TEXT_BLOCK_DELTA       delta='编程'
+[06] TEXT_BLOCK_DELTA       delta='就是'
+[07] TEXT_BLOCK_DELTA       delta='让'
+[08] TEXT_BLOCK_DELTA       delta='程序'
+[09] TEXT_BLOCK_DELTA       delta='在'
+[10] TEXT_BLOCK_DELTA       delta='等待'
+[11] TEXT_BLOCK_DELTA       delta='耗时'
+[12] TEXT_BLOCK_DELTA       delta='操作'
+[13] TEXT_BLOCK_DELTA       delta='时不'
+[14] TEXT_BLOCK_DELTA       delta='阻塞'
+[15] TEXT_BLOCK_DELTA       delta='，'
+[16] TEXT_BLOCK_DELTA       delta='而是'
+[17] TEXT_BLOCK_DELTA       delta='继续'
+[18] TEXT_BLOCK_DELTA       delta='执行'
+[19] TEXT_BLOCK_DELTA       delta='其他'
+[20] TEXT_BLOCK_DELTA       delta='任务'
+[21] TEXT_BLOCK_DELTA       delta='，'
+[22] TEXT_BLOCK_DELTA       delta='待'
+[23] TEXT_BLOCK_DELTA       delta='操作'
+[24] TEXT_BLOCK_DELTA       delta='完成'
+[25] TEXT_BLOCK_DELTA       delta='后再'
+[26] TEXT_BLOCK_DELTA       delta='处理'
+[27] TEXT_BLOCK_DELTA       delta='结果'
+[28] TEXT_BLOCK_DELTA       delta='。'
+[29] TEXT_BLOCK_END         
+[30] MODEL_CALL_END         finished_reason='completed'
+[31] REPLY_END              finished_reason='completed'
+==============================================================
+事件流结束

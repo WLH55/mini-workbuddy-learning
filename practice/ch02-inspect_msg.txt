@@ -1,0 +1,62 @@
+==============================================================================
+一、用户消息。只有 3 个字段有值，其余是自动填充或仍为 None
+==============================================================================
+name              str                'user'
+content           list               [TextBlock(type='text', text='用一句话说明什么是异步编程', continues_text=Fa...
+role              str                'user'
+id                str                'fe8ef3d9e9aa4fccb7a88d45d1d35ce9'
+metadata          dict               {}
+created_at        str                '2026-12-16T23:37:23.439495'
+usage             NoneType           None
+finished_at       str                '2026-12-16T23:37:23.439495'
+finished_reason   NoneType           None
+structured_output NoneType           None
+error             NoneType           None
+
+注意三件事。
+  · id / created_at 是框架自动生成的，不用你填
+  · finished_at 在这里就被填上了（用户消息不需要「生成过程」）
+  · usage / finished_reason / structured_output / error 都还是 None
+
+==============================================================================
+二、name 和 role 都是 'user'，但管的是两件事
+==============================================================================
+name 没有默认值，必须自己填。UserMsg() missing 1 required positional argument: 'name'
+
+name='user'   role='user'   -> 发给模型得到 [{'role': 'user', 'name': 'user', 'content': [{'type': 'text', 'text': '我读哪张表？'}]}]
+name='张三'     role='user'   -> 发给模型得到 [{'role': 'user', 'name': '张三', 'content': [{'type': 'text', 'text': '我读哪张表？'}]}]
+
+role 恒为 'user'（UserMsg 锁死的），只有 name 变了，模型看到的名字就变了。
+role 决定走哪条格式化路径，name 只是内容里的一个标签。
+
+==============================================================================
+三、assistant 消息。content 是 4 个块的列表，而不是一段字符串
+==============================================================================
+name              str                'Buddy'
+content           list               [ThinkingBlock(type='thinking', thinking='用户问的是文件内容，得先读一下 confi...
+role              str                'assistant'
+id                str                'cee44d8bfb214568a66d0f8d76af582c'
+metadata          dict               {}
+created_at        str                '2026-12-16T23:37:23.443596'
+usage             Usage              Usage(input_tokens=186, output_tokens=54, cache_input_tokens=0,...
+finished_at       NoneType           None
+finished_reason   ReplyFinishedReason <ReplyFinishedReason.COMPLETED: 'completed'>
+structured_output NoneType           None
+error             NoneType           None
+
+逐个块看。
+  [0] thinking     ThinkingBlock(type='thinking', thinking='用户问的是文件内容，得先读一下 config...
+  [1] tool_call    ToolCallBlock(type='tool_call', id='call_1', name='Read', input...
+  [2] tool_result  ToolResultBlock(type='tool_result', id='call_1', name='Read', o...
+  [3] text         TextBlock(type='text', text='数据库地址是 127.0.0.1:5432。', continues...
+
+如果用 get_text_content() 压成字符串，只剩下面这些。
+  '数据库地址是 127.0.0.1:5432。'
+  → 思考、工具名、工具返回的文件内容全部丢失。
+    下一轮模型会「记得读过文件，却不记得读到了什么」。
+
+==============================================================================
+四、role 约束。user 角色不能携带工具调用块
+==============================================================================
+构造失败。Value error, User message can only contain text blocks or data blocks.
+→ 错误在本地就被拦下，不用等到请求 API 收到 400。
