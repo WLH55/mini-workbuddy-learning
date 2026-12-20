@@ -93,6 +93,8 @@
 
 这次不算在 3 圈的额度里，所以是 3 + 1 = 4。收尾那次交出来的答复，照样带着 `exceed_max_iters` 的标记，提醒我这个答复是被拦下来时硬挤出来的，任务未必做完了。
 
+光看文字还是抽象，我写了个不带框架的小脚本把这几圈走了一遍，每圈结束都把历史打出来。默认用假模型，不耗 key，跑完能直接看到第 3 圈结束时历史里最后一条是工具结果。脚本在 `practice/ch04/exp04_history_at_the_limit.py`。
+
 三个我觉得要记住的实用结论（教程 4.6）：
 
 - **一次 `reply()` 不等于一次 API 调用。** 算成本看 `reply.usage`（一轮里所有模型调用累加的），或者数 `MODEL_CALL_END`。
@@ -142,6 +144,7 @@ async for event in agent.reply_stream(UserMsg(name="user", content=question)):
 - `exp01_break_the_loop.py`：把循环故意写坏。第一部分不耗 key（第 8 节）。第二部分真的把历史存错发给 API，看它怎么骂。我猜漏存 assistant 消息会 400（教程说了）；配错 `tool_call_id` 我也猜 400，但不确定 DeepSeek 查不查这个编号。第三部分让工具真的炸，看模型接到"工具执行失败"以后怎么反应。
 - `exp02_max_iters.py`：做一个永远查不到结果的工具，让循环停不下来，再把 `max_iters` 压到 3。跑了，循环确实停不下来，撞上了上限。撞上限之后框架做了什么、为什么模型调用比 `max_iters` 多 1，我翻了源码才弄明白，写在第 7 节。
 - `exp03_concurrency.py`：两个工具各等 0.5 秒，`is_concurrency_safe` 一开一关。我猜开着时两个结果相差接近 0ms，关掉后接近 500ms。
+- `exp04_history_at_the_limit.py`：不用框架，用手写循环把"转满 3 圈"走一遍，每圈结束都打印历史，再对比手写版和框架的收场方式（第 7 节）。默认用假模型，不耗 key。
 
 另外 `practice/ch03/exp02_tool_chat.py` 那个聊天脚本，每轮都会打印时间线。让它"掷骰子，掷出 6 才停"，就能亲眼看到圈数不固定。
 
