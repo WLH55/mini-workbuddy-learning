@@ -20,6 +20,9 @@
 | 第 4 章 解剖 ReAct 循环 | [ch04](notes/ch04-解剖ReAct循环.md) | 已完成 |
 | 第 5 章 装进一个工作区 | [ch05](notes/ch05-装进一个工作区.md) | 已完成 |
 | 第 6 章 工具不够用就自己造 | [ch06](notes/ch06-工具不够用就自己造.md) | 已完成 |
+| 第 7 章 别让它乱删东西 | [ch07](notes/ch07-别让它乱删东西.md) | 已完成 |
+| 第 8 章 别乱猜，先问一句 | [ch08](notes/ch08-别乱猜先问一句.md) | 已完成 |
+| 第 9 章 会话要活下去 | [ch09](notes/ch09-会话要活下去.md) | 已完成 |
 
 ## 目录
 
@@ -31,7 +34,10 @@
   - `practice/ch04/` 第 4 章：实验「把循环弄坏」「撞 max_iters」「并发还是排队」「转满 max_iters 时历史长什么样」
   - `practice/ch05/` 第 5 章：实验「认识工作区」「只读聊天」「环境说明的 A/B 对比」「先读后写」
   - `practice/ch06/` 第 6 章：实验「自定义工具的五个坑」「造两个工具来聊天」
+  - `practice/ch07/` 第 7 章：实验「权限模式矩阵与 PowerShell 实测」「人在环暂停/续跑与三个坑」「带确认循环的工作区聊天」
+  - `practice/ch08/` 第 8 章：实验「`structured_schema` 底层机制验证」「两道关 + 默认权限闸机聊天」
+  - `practice/ch09/` 第 9 章：`JsonStateStore` 与实验「`AgentState` 落盘与恢复」「`reply_context` 清不清的正反对照」「持久化工作台聊天」
 
 ## 环境
 
-Python 3.13 + agentscope 2.0.13。模型走 OpenAI 兼容接口，配置放 `.env`（不入库）。
+Python 3.12/3.13 + agentscope 2.0.13。支持 OpenAI 兼容接口（`OpenAIChatModel`）或原生 Gemini 接口（`GeminiChatModel` + `google-genai`，第 7–9 章实测使用 `gemini-3.5-flash-lite`），配置放 `.env`（不入库）。
